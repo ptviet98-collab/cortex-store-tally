@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "mini-cortex-store-tally",
+  "name": "Cortex Store Tally",
+  "kind": "app",
+  "version": "0.0.0",
+  "cortexApiRange": ">=1.17 <2",
+  "install": {
+    "strategy": "artifact",
+    "artifact": {
+      "descriptorRef": "runtime-descriptor.json"
+    },
+    "adapter": "cortex/adapter.mjs"
+  },
+  "lifecycle": {
+    "beforeRemove": "cortex/before-remove.mjs"
+  },
+  "run": {
+    "managed": {
+      "services": [
+        {
+          "id": "control",
+          "healthPath": "/health",
+          "portRange": [
+            4920,
+            4950
+          ],
+          "portAllocation": "host",
+          "portEnv": "MINIAPP_CONTROL_PORT",
+          "activation": "on-demand",
+          "start": {
+            "cmd": "node",
+            "args": [
+              "control/server.mjs"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "surfaces": {
+    "window": {
+      "title": "Cortex Store Tally",
+      "service": "control",
+      "launchPath": "/api/launch"
+    },
+    "settings": false,
+    "skills": []
+  },
+  "permissions": []
+}
